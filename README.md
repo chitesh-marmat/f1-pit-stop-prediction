@@ -17,7 +17,7 @@ Class distribution: ~19.9% positive. `scale_pos_weight ≈ 4.0` is applied in LG
 
 ## Dataset
 
-439,140 training rows across 26 circuits, 4 years (2022–2025). Test is a random row split from the same races — not a temporal holdout.
+439,140 training rows across 26 circuits, 4 years (2022–2025). The test is a random row split from the same races, not a temporal holdout.
 
 Key columns and their signal value:
 
@@ -39,11 +39,11 @@ Key columns and their signal value:
 
 ### Features
 
-The dataset ships with pre-engineered temporal signal (`Cumulative_Degradation`, `RaceProgress`, `LapTime_Delta`). Attempts to add further features - laps remaining, laps since last pit, rolling lap-time slopes, tyre compound normalisation, competitor undercut pressure - produced marginal or slightly negative AUC. The raw 13-column feature set already encodes what those derivations would compute.
+The dataset ships with pre-engineered temporal signals (`Cumulative_Degradation`, `RaceProgress`, `LapTime_Delta`). Attempts to add further features - laps remaining, laps since last pit, rolling lap-time slopes, tyre compound normalisation, competitor undercut pressure - produced marginal or slightly negative AUC. The raw 13-column feature set already encodes what those derivations would compute.
 
 Final feature set (13 columns): `LapNumber`, `Stint`, `TyreLife`, `Position`, `LapTime`, `LapTime_Delta`, `Cumulative_Degradation`, `RaceProgress`, `Position_Change`, `PitStop`, `Year`, `Compound`, `Race`.
 
-The `features/` directory contains a modular pipeline that was built to explore engineered features systematically. It is kept as reference; the active training scripts do not use it.
+The `features/` directory contains a modular pipeline designed to systematically explore engineered features. It is kept as a reference; the active training scripts do not use it.
 
 ### Validation
 
@@ -51,7 +51,7 @@ The `features/` directory contains a modular pipeline that was built to explore 
 
 Each fold holds out all laps from a disjoint set of complete races. This is the correct strategy because:
 - The dataset is a random row split, not temporal — laps from the same race appear in both train and test
-- Year-based CV would simulate predicting a year the model has never seen, which doesn't reflect the actual test structure
+- A year-based CV would simulate predicting a year the model has never seen, which doesn't reflect the actual test structure
 - StratifiedKFold or random KFold would leak intra-race context into validation
 
 ### Tuning
@@ -62,7 +62,7 @@ Optuna search (50 trials, 3-fold GroupKFold during search, maximising OOF AUC). 
 
 **LGBM best params:** `lr=0.0145, num_leaves=150, max_depth=8, min_child_samples=84, feature_fraction=0.613, bagging_fraction=0.736, bagging_freq=3, reg_alpha=0.096, reg_lambda=0.504`
 
-The tuned XGB favours deeper trees and heavier regularisation than the baseline. The tuned LGBM adds leaf count and reduces learning rate.
+The tuned XGB favours deeper trees and heavier regularisation than the baseline. The tuned LGBM adds leaf count and reduces the learning rate.
 
 ---
 
@@ -211,7 +211,5 @@ f1-pit-stop-s6e5/
 **Per-year calibration.** Scale predictions by year using `actual_rate / predicted_rate` computed on OOF. For 2023, this factor is ~0.055 — a significant correction given 2023 is 31% of the test set.
 
 **Driver OOF target encoding.** Compute driver pit rate within each CV fold rather than using the raw category. Captures strategic tendencies without memorisation.
-
-**External training data.** The competition was generated from [`anthonytherrien/predicting-f1-pit-stops-vault`](https://www.kaggle.com/datasets/anthonytherrien/predicting-f1-pit-stops-vault). Adding original rows as extra training is legal in Playground Series.
 
 **Stacking.** Logistic regression meta-learner on OOF predictions from all base models. Most useful if a diversity model (e.g. a better-trained MLP) can be included.
