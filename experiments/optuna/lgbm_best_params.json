@@ -1,0 +1,11 @@
+{
+  "learning_rate": 0.014512722950490742,
+  "num_leaves": 150,
+  "max_depth": 8,
+  "min_child_samples": 84,
+  "feature_fraction": 0.6134923868822042,
+  "bagging_fraction": 0.7363246744260737,
+  "bagging_freq": 3,
+  "reg_alpha": 0.09590521626977475,
+  "reg_lambda": 0.5041162998545818
+}

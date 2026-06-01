@@ -1,0 +1,19 @@
+# Core
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.4
+
+# Tree models
+lightgbm>=4.0
+xgboost>=2.0
+catboost>=1.2
+
+# Hyperparameter search
+optuna>=3.0
+
+# Neural network (only needed for train_mlp.py and train_lstm.py)
+torch>=2.0
+
+# Utilities
+pyarrow>=14.0   # parquet support for oof_preds.parquet
+pyyaml>=6.0     # experiment config I/O

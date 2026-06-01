@@ -1,0 +1,45 @@
+# ── Data ─────────────────────────────────────────────────────────────────────
+data/raw/train.csv
+data/raw/test.csv
+data/raw/sample_submission.csv
+
+# ── Experiment outputs ────────────────────────────────────────────────────────
+experiments/**/*.csv
+experiments/**/*.parquet
+# Keep Optuna best params (small JSON, useful for reproducibility)
+!experiments/optuna/lgbm_best_params.json
+!experiments/optuna/xgb_best_params.json
+
+# ── Model artifacts ───────────────────────────────────────────────────────────
+catboost_info/
+*.pkl
+*.joblib
+*.pt
+*.pth
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+pip-log.txt
+
+# ── Environments ─────────────────────────────────────────────────────────────
+.env
+.venv
+venv/
+env/
+ENV/
+
+# ── Jupyter ───────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
